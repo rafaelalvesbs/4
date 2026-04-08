@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Plata4Four</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* Lado Esquerdo - Imagem e Logo */
+        .left-side {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(0, 35, 64, 0.85) 0%, rgba(0, 74, 173, 0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=1470');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .logo-container { z-index: 10; text-align: center; }
+        .logo-container h1 {
+            color: white; 
+            font-size: clamp(2.5rem, 5vw, 4rem); 
+            font-weight: 800; 
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            letter-spacing: -1px;
+        }
+        .logo-container p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Lado Direito - Formulário */
+        .right-side {
+            flex: 0.5;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(20px, 8vw, 60px);
+            color: #1a202c;
+            box-shadow: -15px 0 40px rgba(0,0,0,0.1);
+            z-index: 20;
+            overflow-y: auto;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+            padding-top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 0px;
+        }
+        .welcome-text h2 {
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            color: #003058;
+            margin-bottom: 12px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .welcome-text p { 
+            font-size: 1rem; 
+            color: #64748b; 
+            margin-bottom: 10px;
+        }
+
+      .form-container {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 15px;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .input-group label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+       .input-group input, .input-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 1rem;
+    transition: 0.3s;
+    outline: none;
+}
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    z-index: 10;
+}
+
+        .input-group input:focus {
+            border-color: #004aad;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 74, 173, 0.1);
+        }
+
+        .input-group input.input-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+        }
+
+        #input-app-code {
+            width: 100%;
+            height: 52px;
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+            text-transform: uppercase;
+            resize: none;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .lgpd-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .btn-acessar {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #002340, #004aad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 48, 88, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-acessar:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+            cursor: pointer;
+        }
+        .toggle-auth b { color: #004aad; }
+
+        .registro-only { display: none; }
+
+        @media (max-width: 1024px) {
+            body {
+                background: linear-gradient(135deg, #002340 0%, #004aad 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                overflow-y: auto;
+            }
+
+            .left-side {
+                display: none;
+            }
+
+            .right-side {
+                flex: none;
+                width: 100%;
+                max-width: 400px;
+                background: white;
+                border-radius: 24px;
+                padding: 40px 24px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                margin: 40px auto; /* Cria o espaço no topo e fundo da tela */
+                position: relative;
+            }
+
+            .form-container {
+                max-width: 100%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .right-side {
+                max-width: 95%;
+                padding: 30px 20px;
+                margin: 20px auto;
+            }
+            .welcome-text h2 {
+                font-size: 1.6rem;
+            }
+            .options-row { 
+                flex-direction: column; 
+                gap: 12px; 
+                align-items: flex-start; 
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="left-side">
+        <div class="logo-container">
+            <h1>Plata4Four</h1>
+            <p>Educação e Gestão de Futuro</p>
+        </div>
+    </div>
+
+    <div class="right-side">
+        <div class="welcome-text">
+            <img src="image_f59577.png" alt="Plata4Four Logo" class="login-logo">
+            <h2 id="auth-title">Bem-vindo!</h2>
+            <p id="auth-desc">Acesse sua conta para continuar.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="input-group registro-only" id="group-nome">
+                <label>Nome Completo</label>
+                <input type="text" id="nome" placeholder="Seu nome" autocomplete="off">
+            </div>
+
+            <div class="input-group" id="group-email">
+                <label>E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" autocomplete="off">
+            </div>
+
+            <div class="input-group registro-only" id="group-perfil">
+                <label>Perfil</label>
+                <select id="perfil">
+                    <option value="" disabled selected>Selecione seu perfil</option>
+                    <option value="Diretor">Diretor</option>
+                    <option value="Coordenador">Coordenador</option>
+                    <option value="Professor">Professor</option>
+                    <option value="Aluno">Aluno</option>
+                    <option value="Pai ou Responsável">Pai ou Responsável</option>
+                </select>
+            </div>
+
+            <div class="input-group registro-only" id="group-codigo">
+                <label>Cód. Institucional</label>
+               <textarea id="input-app-code" placeholder="Código da turma" rows="1" autocomplete="off" spellcheck="false"></textarea>
+            </div>
+
+            <div class="input-group" id="group-senha">
+                <label>Senha</label>
+                <div class="password-container">
+                    <input type="password" id="password" placeholder="************" autocomplete="new-password">
+                    <i class="fa-regular fa-eye toggle-password-icon" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="options-row" id="group-options">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" style="accent-color: #004aad;"> Lembrar de mim
+                </label>
+                <a onclick="toggleRecuperar()" style="color: #004aad; text-decoration: none; font-weight: 600; cursor: pointer;">Esqueci a senha</a>
+            </div>
+
+            <div class="lgpd-row" id="group-lgpd" style="display: none;">
+                <input type="checkbox" id="lgpd-consent">
+                <label for="lgpd-consent">Concordo com os <a href="javascript:void(0)" onclick="abrirLGPD(event)" style="color: #004aad; font-weight: 600;">Termos de Privacidade</a> (LGPD).</label>
+            </div>
+
+            <button class="btn-acessar" onclick="executarAuth()" id="btn-auth">Entrar</button>
+
+            <div class="toggle-auth" onclick="toggleModo()" id="toggle-text">
+                Não possui uma conta? <b>Cadastre-se</b>
+            </div>
+        <div id="success-screen" style="display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: fadeIn 0.5s ease;">
+                <div style="width: 80px; height: 80px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                    <i class="fa-solid fa-check" style="color: #22c55e; font-size: 2.5rem;"></i>
+                </div>
+                <h2 style="color: #003058; font-size: 1.8rem; font-weight: 800; margin-bottom: 16px;">Solicitação Enviada!</h2>
+                <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 30px;">Sua conta foi criada com sucesso e está <b>em análise</b>. Em breve você poderá acessar a plataforma.</p>
+                <button onclick="location.reload()" class="btn-acessar" style="max-width: 200px;">Voltar ao Login</button>
+            </div>
+        </div>
+    </div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDhbzne_klt9ba1B_I04JXykvpslX2aD0k",
+        authDomain: "plata4form.firebaseapp.com",
+        projectId: "plata4form",
+        storageBucket: "plata4form.firebasestorage.app",
+        messagingSenderId: "833502821958",
+        appId: "1:833502821958:web:2d8899b12ca4bd97b01447"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    auth.config.authDomain = "plata4form.firebaseapp.com";
+    const db = getFirestore(app);
+
+    let modo = 'login'; 
+
+    window.toggleModo = () => {
+        modo = (modo === 'login') ? 'registro' : 'login';
+        atualizarUI();
+    };
+
+    window.toggleRecuperar = () => {
+        modo = 'recuperar';
+        atualizarUI();
+    };
+
+    function atualizarUI() {
+        const registroFields = document.querySelectorAll('.registro-only');
+        const optionsRow = document.getElementById('group-options');
+        const groupSenha = document.getElementById('group-senha');
+        const title = document.getElementById('auth-title');
+        const btn = document.getElementById('btn-auth');
+        const toggle = document.getElementById('toggle-text');
+        const lgpdRow = document.getElementById('group-lgpd');
+        const loginLogo = document.querySelector('.login-logo');
+        const welcomeText = document.querySelector('.welcome-text');
+
+        registroFields.forEach(f => f.style.display = 'none');
+        
+       if (modo === 'login') {
+            if (loginLogo) {
+                loginLogo.style.display = 'block';
+                loginLogo.style.width = '180px';
+                loginLogo.style.marginBottom = '-10px';
+            }
+            if (welcomeText) {
+                welcomeText.style.marginBottom = '2px';
+            }
+            title.innerText = 'Bem-vindo!';
+            btn.innerText = 'Entrar';
+            optionsRow.style.display = 'flex';
+            groupSenha.style.display = 'block';
+            lgpdRow.style.display = 'none';
+            toggle.innerHTML = 'Não possui uma conta? <b>Cadastre-se</b>';
+        } else if (modo === 'registro') {
+            if (loginLogo) {
+                loginLogo.style.display = 'none';
+            }
+            if (welcomeText) {
+                welcomeText.style.marginTop = '-20px';
+                welcomeText.style.marginBottom = '0px';
+                if (title) title.style.marginBottom = '-10px';
+            }
+            registroFields.forEach(f => f.style.display = 'block');
+            title.innerText = 'Crie sua Conta';
+            btn.innerText = 'Registrar';
+            optionsRow.style.display = 'none';
+            groupSenha.style.display = 'block';
+            lgpdRow.style.display = 'flex';
+            toggle.style.marginTop = '0px';
+            toggle.innerHTML = 'Já tem conta? <b>Faça Login</b>';
+        } else {
+            if (loginLogo) {
+                loginLogo.style.width = '120px';
+                loginLogo.style.marginBottom = '15px';
+            }
+            if (welcomeText) {
+                welcomeText.style.marginBottom = '25px';
+            }
+            title.innerText = 'Recuperar Senha';
+            btn.innerText = 'Enviar Link';
+            optionsRow.style.display = 'none';
+            groupSenha.style.display = 'none';
+            lgpdRow.style.display = 'none';
+            toggle.innerHTML = 'Voltar ao <b>Login</b>';
+        }
+    }
+
+   window.executarAuth = async () => {
+        const emailRaw = document.getElementById('email').value;
+        const email = emailRaw ? emailRaw.trim().toLowerCase() : "";
+        const pass = document.getElementById('password').value;
+        const nome = document.getElementById('nome').value;
+        const perfil = document.getElementById('perfil').value;
+        const campoCod = document.getElementById('input-app-code');
+        const codigo = campoCod ? campoCod.value.trim().toUpperCase() : "";
+        const lgpd = document.getElementById('lgpd-consent').checked;
+
+        if (!email) return alert("E-mail obrigatório.");
+
+        const btnAuth = document.getElementById('btn-auth');
+        const originalBtnText = btnAuth.innerText;
+        btnAuth.disabled = true;
+        btnAuth.innerText = "Processando...";
+        btnAuth.style.opacity = "0.7";
+        btnAuth.style.cursor = "not-allowed";
+
+        try {
+            if (modo === 'login') {
+                    const userCred = await signInWithEmailAndPassword(auth, email, pass);
+                    const docSnap = await getDoc(doc(db, "usuarios", userCred.user.uid));
+                    
+                    if (docSnap.exists()) {
+                        const dados = docSnap.data();
+                        
+                        if (dados.status !== 'aprovado') {
+                            await signOut(auth);
+                            return alert("Sua conta está em análise. Aguarde a aprovação do administrador.");
+                        }
+                        
+                        window.location.href = 'index.html';
+                    } else {
+                        alert("Perfil não encontrado.");
+                    }
+            } else if (modo === 'registro') {
+                if (!lgpd) return alert("Aceite os termos LGPD.");
+                if (!nome || !perfil) return alert("Preencha todos os campos.");
+
+                // Validação de Nome Completo (Pelo menos duas palavras)
+                const partesNome = nome.trim().split(/\s+/);
+                if (partesNome.length < 2) {
+                    alert("Por favor, digite seu nome completo (nome e sobrenome).");
+                    document.getElementById('nome').focus();
+                    return;
+                }
+
+                let statusInicial = 'pendente';
+                let idDocumentoExistente = null;
+
+                if (perfil === 'Aluno') {
+                    if (!codigo) return alert("Código da instituição é obrigatório");
+                    const qTurma = query(collection(db, "turmas"), where("senha", "==", codigo));
+                    const snapTurma = await getDocs(qTurma);
+                    if (snapTurma.empty) return alert("Código de Turma inválido.");
+                } else {
+                    if (!codigo) return alert("Código Institucional é obrigatório para este perfil.");
+                    const qConvite = query(collection(db, "usuarios"), where("codigoAcesso", "==", codigo), where("perfil", "==", perfil));
+                    const snapConvite = await getDocs(qConvite);
+                    
+                    if (snapConvite.empty) return alert("Código Institucional inválido para o perfil selecionado.");
+                    
+                    const docConvite = snapConvite.docs[0];
+                    if (docConvite.data().nome !== "") return alert("Este código já foi utilizado.");
+                    
+                    idDocumentoExistente = docConvite.id;
+                }
+
+               const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+                await userCred.user.getIdToken(true);
+                const novoUid = userCred.user.uid;
+
+                const codigoLimpo = codigo.trim().toUpperCase();
+                const { serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+
+                const dadosUsuario = {
+                    uid: novoUid,
+                    nome: nome.trim(),
+                    email: email,
+                    perfil: perfil,
+                    status: 'pendente',
+                    dataCriacao: serverTimestamp(),
+                    codigoAcesso: codigoLimpo,
+                    turma: perfil === 'Aluno' ? codigoLimpo : ""
+                };
+
+                await setDoc(doc(db, "usuarios", novoUid), dadosUsuario);
+
+               if (perfil !== 'Aluno' && idDocumentoExistente) {
+                    const { deleteDoc, doc: docRef } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+                    await deleteDoc(docRef(db, "usuarios", idDocumentoExistente));
+                }
+
+                if (statusInicial === 'pendente') {
+                    await signOut(auth);
+                    document.getElementById('auth-title').style.display = 'none';
+                    document.getElementById('auth-desc').style.display = 'none';
+                    const loginLogo = document.querySelector('.login-logo');
+                    if (loginLogo) loginLogo.style.display = 'none';
+                    const formElements = document.querySelectorAll('.form-container > *:not(#success-screen)');
+                    formElements.forEach(el => el.style.display = 'none');
+                    document.getElementById('success-screen').style.display = 'flex';
+                    return;
+                } else {
+                    alert("Conta criada com sucesso!");
+                    window.location.href = 'index.html';
+                }
+            } else {
+                await sendPasswordResetEmail(auth, email);
+                alert("E-mail enviado!");
+                modo = 'login';
+                atualizarUI();
+            }
+        } catch (e) {
+            let mensagem = "Ocorreu um erro inesperado.";
+            
+            switch(e.code) {
+                case 'auth/invalid-credential':
+                    mensagem = "E-mail ou senha incorretos.";
+                    break;
+                case 'auth/email-already-in-use':
+                    mensagem = "Este e-mail já está cadastrado.";
+                    break;
+                case 'auth/weak-password':
+                    mensagem = "A senha deve ter pelo menos 6 caracteres.";
+                    break;
+                case 'auth/invalid-email':
+                    mensagem = "O formato do e-mail é inválido.";
+                    break;
+                default:
+                    mensagem = "Erro: " + e.message;
+            }
+            alert(mensagem);
+        } finally {
+            btnAuth.disabled = false;
+            btnAuth.innerText = originalBtnText;
+            btnAuth.style.opacity = "1";
+            btnAuth.style.cursor = "pointer";
+        }
+    };
+
+    atualizarUI();
+
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePassword) {
+        togglePassword.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            
+            togglePassword.classList.toggle('fa-eye');
+            togglePassword.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    window.abrirLGPD = (event) => {
+    if(event) event.preventDefault(); // Impede o link de recarregar a página
+    document.getElementById('modal-lgpd').style.display = 'flex';
+};
+
+window.fecharLGPD = () => {
+    document.getElementById('modal-lgpd').style.display = 'none';
+};
+
+// Fechar modal com a tecla ESC
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharLGPD();
+});
+
+// Permitir envio do formulário com a tecla Enter
+document.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        const modal = document.getElementById('modal-lgpd');
+        if (modal.style.display === 'flex') {
+            fecharLGPD();
+        } else {
+            executarAuth();
+        }
+    }
+});
+
+const emailInput = document.getElementById('email');
+    if (emailInput) {
+        emailInput.addEventListener('input', function() {
+            const valor = this.value;
+            if (valor.length > 0 && !valor.includes('@')) {
+                this.classList.add('input-error');
+            } else {
+                this.classList.remove('input-error');
+            }
+        });
+    }
+
+    const areaCodigo = document.getElementById('input-app-code');
+    if (areaCodigo) {
+        areaCodigo.addEventListener('input', function() {
+            this.value = this.value.toUpperCase().replace(/\r?\n|\r/g, "").replace(/\s/g, '');
+        });
+        areaCodigo.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                executarAuth();
+            }
+        });
+    }
+
+    const nomeInput = document.getElementById('nome');
+if (nomeInput) {
+    nomeInput.addEventListener('input', function() {
+        // Remove números e símbolos instantaneamente
+        this.value = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, '');
+        
+        // Transforma a primeira letra de cada palavra em Maiúscula
+        this.value = this.value.replace(/(^\w|\s\w)/g, m => m.toUpperCase());
+    });
+
+    nomeInput.addEventListener('blur', function() {
+        const valor = this.value.trim();
+        const partes = valor.split(/\s+/);
+        const regexValida = /^[A-ZÀ-Ÿ][a-zà-ÿ]*(\s[A-ZÀ-Ÿ][a-zà-ÿ]*)+$/;
+
+        if (valor !== "") {
+            if (partes.length < 2) {
+                alert("Por favor, digite seu nome completo (nome e sobrenome).");
+                this.classList.add('input-error');
+            } else if (!regexValida.test(valor)) {
+                alert("Cada nome deve começar com letra maiúscula.");
+                this.classList.add('input-error');
+            } else {
+                this.classList.remove('input-error');
+            }
+        }
+    });
+}
+
+</script>
+
+<div id="modal-lgpd" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px); align-items: center; justify-content: center;">
+    <div style="background: white; width: 90%; max-width: 600px; max-height: 80vh; border-radius: 20px; padding: 30px; position: relative; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+        <h3 style="color: #003058; margin-bottom: 20px; font-weight: 800;">Termos de Privacidade e LGPD</h3>
+        
+        <div style="color: #64748b; font-size: 0.95rem; line-height: 1.6; text-align: justify;">
+            <p>A <strong>Plata4Four</strong> preza pela segurança dos seus dados. Ao utilizar nossa plataforma, você concorda que:</p>
+            <br>
+            <p><strong>1. Coleta de Dados:</strong> Coletamos seu nome, e-mail e perfil educacional apenas para fins de gestão acadêmica e autenticação.</p>
+            <br>
+            <p><strong>2. Uso das Informações:</strong> Seus dados não serão compartilhados com terceiros para fins publicitários. Eles servem apenas para conectar você à sua instituição e turma.</p>
+            <br>
+            <p><strong>3. Seus Direitos:</strong> Conforme a LGPD, você pode solicitar a exclusão ou correção dos seus dados a qualquer momento através do suporte institucional.</p>
+            <br>
+            <p><strong>4. Segurança:</strong> Utilizamos criptografia e os serviços do Google Firebase para garantir que sua senha e informações estejam protegidas.</p>
+        </div>
+
+        <button onclick="fecharLGPD()" style="margin-top: 25px; width: 100%; padding: 12px; background: #004aad; color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Entendi e desejo continuar</button>
+    </div>
+</div>
+</body>
+</html>
